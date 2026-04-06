@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface ProgressBarProps {
   progress: number; // 0 to 100
   size?: 'sm' | 'md' | 'lg';
@@ -8,13 +6,13 @@ interface ProgressBarProps {
   className?: string;
 }
 
-export const ProgressBar: React.FC<ProgressBarProps> = ({ 
+export const ProgressBar = ({ 
   progress, 
   size = 'md', 
   showLabel = false, 
   color = 'bg-blue-600',
   className = '' 
-}) => {
+}: ProgressBarProps) => {
   const heights = {
     sm: 'h-1',
     md: 'h-2',

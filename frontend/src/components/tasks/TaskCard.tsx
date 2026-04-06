@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   CheckCircle2, 
   Trash2, 
@@ -22,12 +21,12 @@ interface TaskCardProps {
   onClick: (task: Task) => void;
 }
 
-const TaskCard: React.FC<TaskCardProps> = ({ 
+const TaskCard = ({ 
   task, 
   index,
   onDelete, 
   onClick 
-}) => {
+}: TaskCardProps) => {
   const { start } = useTimerStore();
   const focusMutation = useTaskFocus();
 

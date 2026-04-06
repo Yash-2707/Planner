@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface CircularProgressProps {
   progress: number;
   size?: number;
@@ -8,13 +6,13 @@ interface CircularProgressProps {
   className?: string;
 }
 
-export const CircularProgress: React.FC<CircularProgressProps> = ({ 
+export const CircularProgress = ({ 
   progress, 
   size = 60, 
   strokeWidth = 6,
   color = 'text-blue-600',
   className = '' 
-}) => {
+}: CircularProgressProps) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
   const offset = circumference - (progress / 100) * circumference;

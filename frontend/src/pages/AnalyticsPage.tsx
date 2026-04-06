@@ -62,7 +62,7 @@ const AnalyticsPage = () => {
                { label: 'DELIVERY SCORE', value: `${dailyData?.completion_rate || 0}%`, suffix: 'Daily Health', color: 'text-blue-600', icon: Zap },
                { label: 'EXECUTION STREAK', value: streak?.current_streak || 0, suffix: 'Days Non-Stop', color: 'text-amber-500', icon: Flame },
                { label: 'COMPLETED UNITS', value: taskStats?.by_status?.done || 0, suffix: 'Active Cycle', color: 'text-emerald-600', icon: CheckCircle2 },
-               { label: 'PRIORITY FLUX', value: velocityData.length > 0 ? (velocityData.reduce((s: any, d: any) => s + (d.done || 0), 0) / (velocityData.length * 7)).toFixed(1) : 0, suffix: 'Items / Day', color: 'text-slate-950', icon: TrendingUp },
+               { label: 'PRIORITY FLUX', value: (velocityData || []).length > 0 ? ((velocityData || []).reduce((s: any, d: any) => s + (d.done || 0), 0) / ((velocityData || []).length * 7)).toFixed(1) : 0, suffix: 'Items / Day', color: 'text-slate-950', icon: TrendingUp },
             ].map((stat, i) => (
               <div key={i} className="bg-white rounded-[40px] p-8 border border-slate-100 shadow-sm space-y-4 hover:shadow-2xl transition-all duration-500 group">
                  <div className="flex items-center justify-between">
@@ -101,7 +101,7 @@ const AnalyticsPage = () => {
                  </div>
                  
                  <div className="flex-1 grid grid-cols-10 gap-3">
-                    {heatmap.slice(-60).map((day: any, i: number) => (
+                    {(heatmap || []).slice(-60).map((day: any, i: number) => (
                       <div 
                         key={i}
                         className={`aspect-square rounded-lg border transition-all duration-500 hover:scale-125 ${
