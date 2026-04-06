@@ -1,0 +1,25 @@
+# Root .gitignore for ProPlanner
+
+# IDEs
+.vscode/
+.idea/
+*.sw?
+*.swo
+*.swn
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Dependencies (in case someone installs at root)
+node_modules/
+venv/
+env/
+
+# Environment
+.env
+*.local
+
+# Build
+dist/
+build/
