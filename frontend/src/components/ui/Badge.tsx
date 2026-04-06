@@ -23,6 +23,7 @@ const colorStyles: Record<string, string> = {
   amber: 'bg-amber-50 text-amber-600 border-amber-100',
   coral: 'bg-rose-50 text-rose-600 border-rose-100',
   teal: 'bg-teal-50 text-teal-600 border-teal-100',
+  indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
 };
 
 export const Badge: React.FC<BadgeProps> = ({ 

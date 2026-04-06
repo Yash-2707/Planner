@@ -45,7 +45,7 @@ const WeeklyPage = () => {
 
   const createMutation = useCreatePlanItem();
   const toggleMutation = useTogglePlanItem(selectedDate);
-  const deleteMutation = useDeletePlanItem();
+  const deleteMutation = useDeletePlanItem(selectedDate);
 
   const itemsByDay = useMemo(() => {
     const map: Record<string, any[]> = {};
@@ -163,6 +163,7 @@ const WeeklyPage = () => {
                     milestone.goalColor === 'emerald' ? 'bg-emerald-600 border-emerald-400 shadow-emerald-500/20' :
                     milestone.goalColor === 'amber' ? 'bg-amber-600 border-amber-400 shadow-amber-500/20' :
                     milestone.goalColor === 'rose' ? 'bg-rose-600 border-rose-400 shadow-rose-500/20' :
+                    milestone.goalColor === 'indigo' ? 'bg-indigo-600 border-indigo-400 shadow-indigo-500/20' :
                     'bg-slate-900 border-slate-700 shadow-slate-900/20'
                   }`}>
                     <Target className="w-8 h-8" />
@@ -190,6 +191,7 @@ const WeeklyPage = () => {
                         milestone.goalColor === 'emerald' ? 'bg-emerald-600' :
                         milestone.goalColor === 'amber' ? 'bg-amber-600' :
                         milestone.goalColor === 'rose' ? 'bg-rose-600' :
+                        milestone.goalColor === 'indigo' ? 'bg-indigo-600' :
                         'bg-slate-900'
                       }`} style={{ width: `${milestone.progress}%` }} />
                   </div>

@@ -8,7 +8,7 @@ import { MonthlyGoal, GoalColor, Priority } from '@/types';
 const goalSchema = z.object({
   title: z.string().min(3, 'Title is too short'),
   description: z.string().optional(),
-  color: z.enum(['blue', 'green', 'purple', 'amber', 'coral', 'teal']),
+  color: z.enum(['blue', 'green', 'purple', 'amber', 'coral', 'teal', 'indigo']),
   priority: z.enum(['critical', 'high', 'medium', 'low']),
 });
 
@@ -55,7 +55,7 @@ const GoalForm: React.FC<GoalFormProps> = ({
     }
   }, [initialData, reset]);
 
-  const colors: GoalColor[] = ['blue', 'green', 'purple', 'amber', 'coral', 'teal'];
+  const colors: GoalColor[] = ['blue', 'green', 'purple', 'amber', 'coral', 'teal', 'indigo'];
   const colorBgs = {
     blue: 'bg-blue-600',
     green: 'bg-emerald-600',
@@ -63,6 +63,7 @@ const GoalForm: React.FC<GoalFormProps> = ({
     amber: 'bg-amber-600',
     coral: 'bg-rose-600',
     teal: 'bg-teal-600',
+    indigo: 'bg-indigo-600',
   };
 
   return (

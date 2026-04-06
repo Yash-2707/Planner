@@ -26,7 +26,7 @@ ChartJS.register(
 interface VelocityChartProps {
   data: {
     date: string;
-    completed_count: number;
+    rate: number;
   }[];
 }
 
@@ -75,7 +75,7 @@ const VelocityChart: React.FC<VelocityChartProps> = ({ data }) => {
       {
         fill: true,
         label: 'Tasks Completed',
-        data: safeData.map(d => d?.completed_count || 0),
+        data: safeData.map(d => d?.rate || 0),
         borderColor: '#2563eb',
         backgroundColor: 'rgba(37, 99, 235, 0.05)',
         tension: 0.4,

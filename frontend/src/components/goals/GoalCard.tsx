@@ -31,22 +31,24 @@ const GoalCard: React.FC<GoalCardProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
-  const progressColors: Record<string, string> = {
+  const progressColors: Record<GoalColor, string> = {
     blue: 'bg-emerald-500',
     green: 'bg-emerald-500',
     purple: 'bg-purple-500',
     amber: 'bg-orange-500',
     coral: 'bg-rose-500',
     teal: 'bg-teal-500',
+    indigo: 'bg-indigo-600',
   };
 
-  const ringColors: Record<string, string> = {
+  const ringColors: Record<GoalColor, string> = {
     blue: 'border-emerald-500/20',
     green: 'border-emerald-500/20',
     purple: 'border-purple-500/20',
     amber: 'border-orange-500/20',
     coral: 'border-rose-500/20',
     teal: 'border-teal-500/20',
+    indigo: 'border-indigo-500/20',
   };
 
   const colorKey = goal.color;

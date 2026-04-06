@@ -35,6 +35,7 @@ const MilestoneItem: React.FC<MilestoneItemProps> = ({
     amber: 'text-amber-600 bg-amber-600',
     coral: 'text-rose-600 bg-rose-600',
     teal: 'text-teal-600 bg-teal-600',
+    indigo: 'text-indigo-600 bg-indigo-600',
   };
 
   const colorHex = colorMap[color].split(' ')[0];

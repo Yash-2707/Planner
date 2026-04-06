@@ -69,6 +69,8 @@ export interface DailyPlanItem {
   notes: string;
   priority: Priority;
   focus_sessions: number;
+  estimated_minutes: number;
+  actual_minutes: number;
   milestone?: number;
   milestone_detail: {
     id: number;
@@ -114,6 +116,8 @@ export interface Task {
   is_overdue: boolean;
   from_daily_plan: boolean;
   focus_sessions: number;
+  estimated_minutes: number;
+  actual_minutes: number;
   cascade: CascadeInfo;
   subtasks: Subtask[];
   subtasks_total: number;
@@ -154,4 +158,14 @@ export interface StreakData {
   longest_streak: number;
   last_active_date: string | null;
   this_month_active_days: number;
+}
+
+export interface VelocityData {
+  week_start: string;
+  rate: number;
+}
+
+export interface VelocityResponse {
+  data: VelocityData[];
+  average_velocity: number;
 }

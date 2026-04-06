@@ -1,5 +1,5 @@
 import client from './client';
-import { HeatmapDay, StreakData } from '@/types';
+import { HeatmapDay, StreakData, VelocityResponse } from '@/types';
 
 export const analyticsApi = {
   dailySummary: (date: string) => client.get('/analytics/daily-summary/', { params: { date } }),
@@ -9,7 +9,7 @@ export const analyticsApi = {
   monthlySummary: (month: number, year: number) => 
     client.get('/analytics/monthly-summary/', { params: { month, year } }),
   
-  velocity: () => client.get<{ week_start: string; rate: number }[]>('/analytics/velocity/'),
+  velocity: () => client.get<VelocityResponse>('/analytics/velocity/'),
   
   taskStats: () => client.get('/analytics/task-stats/'),
   

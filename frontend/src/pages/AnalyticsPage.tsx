@@ -16,7 +16,7 @@ import TaskStatsChart from '@/components/analytics/TaskStatsChart';
 const AnalyticsPage = () => {
   const { selectedDate } = useUIStore();
   const { data: dailyData, isLoading: dailyLoading } = useDailySummary(selectedDate);
-  const { data: velocityData = [], isLoading: velocityLoading } = useVelocity();
+  const { data: velocityData, isLoading: velocityLoading } = useVelocity();
   const { data: taskStats, isLoading: statsLoading } = useTaskStats();
   const { data: streak, isLoading: streakLoading } = useStreak();
   const { data: heatmap = [], isLoading: heatmapLoading } = useHeatmap();
@@ -62,7 +62,7 @@ const AnalyticsPage = () => {
                { label: 'DELIVERY SCORE', value: `${dailyData?.completion_rate || 0}%`, suffix: 'Daily Health', color: 'text-blue-600', icon: Zap },
                { label: 'EXECUTION STREAK', value: streak?.current_streak || 0, suffix: 'Days Non-Stop', color: 'text-amber-500', icon: Flame },
                { label: 'COMPLETED UNITS', value: taskStats?.by_status?.done || 0, suffix: 'Active Cycle', color: 'text-emerald-600', icon: CheckCircle2 },
-               { label: 'PRIORITY FLUX', value: (velocityData || []).length > 0 ? ((velocityData || []).reduce((s: any, d: any) => s + (d.done || 0), 0) / ((velocityData || []).length * 7)).toFixed(1) : 0, suffix: 'Items / Day', color: 'text-slate-950', icon: TrendingUp },
+               { label: 'PRIORITY FLUX', value: (velocityData?.data || []).length > 0 ? ((velocityData?.data || []).reduce((s: any, d: any) => s + (d.rate || 0), 0) / ((velocityData?.data || []).length * 7)).toFixed(1) : 0, suffix: 'Items / Day', color: 'text-slate-950', icon: TrendingUp },
             ].map((stat, i) => (
               <div key={i} className="bg-white rounded-[40px] p-8 border border-slate-100 shadow-sm space-y-4 hover:shadow-2xl transition-all duration-500 group">
                  <div className="flex items-center justify-between">
@@ -88,13 +88,15 @@ const AnalyticsPage = () => {
                     </p>
                     <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest">
                        <span>Low</span>
-                       {[0, 1, 2, 3, 4].map(l => (
-                         <div key={l} className={`w-4 h-4 rounded ${
-                           l === 0 ? 'bg-slate-900 border border-slate-800' :
-                           l === 1 ? 'bg-blue-900' :
-                           l === 2 ? 'bg-blue-700' :
-                           l === 3 ? 'bg-blue-500' : 'bg-blue-400'
+                       {(velocityData?.data || []).map((d: any, idx: number) => (
+                      <div key={idx} className="flex flex-col items-center gap-2 group/heat">
+                         <div className={`w-4 h-4 rounded ${
+                           idx === 0 ? 'bg-slate-900 border border-slate-800' :
+                           idx === 1 ? 'bg-blue-900' :
+                           idx === 2 ? 'bg-blue-700' :
+                           idx === 3 ? 'bg-blue-500' : 'bg-blue-400'
                          }`} />
+                      </div>
                        ))}
                        <span>High</span>
                     </div>
@@ -187,9 +189,9 @@ const AnalyticsPage = () => {
                        <TrendingUp className="w-6 h-6" />
                     </div>
                  </div>
-                 <VelocityChart data={velocityData.map((v: any) => ({ 
+                 <VelocityChart data={(velocityData?.data || []).map((v: any) => ({ 
                     date: v.week_start, 
-                    completed_count: v.done || 0 
+                    rate: v.rate || 0 
                  }))} />
               </div>
 

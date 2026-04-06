@@ -29,6 +29,7 @@ export const useVelocity = () => {
       const { data } = await analyticsApi.velocity();
       return data;
     },
+    initialData: { data: [], average_velocity: 0 },
   });
 };
 

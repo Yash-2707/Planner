@@ -26,6 +26,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     amber: 'bg-amber-50 text-amber-600',
     rose: 'bg-rose-50 text-rose-600',
     purple: 'bg-purple-50 text-purple-600',
+    indigo: 'bg-indigo-50 text-indigo-600',
   };
 
   const trendColors = {
