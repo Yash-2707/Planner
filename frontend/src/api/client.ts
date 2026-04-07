@@ -1,8 +1,13 @@
 import axios from 'axios';
 import { useAuthStore } from '@/store/authStore';
 
+const apiBaseUrl = (
+  (import.meta.env.VITE_API_URL as string | undefined)?.trim() ||
+  'https://hqeplyash.pythonanywhere.com/api/v1'
+).replace(/\/$/, '');
+
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: apiBaseUrl,
   headers: { 'Content-Type': 'application/json' },
 });
 
